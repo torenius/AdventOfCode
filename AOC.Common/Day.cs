@@ -18,7 +18,12 @@ public abstract class Day
     
     private string GetBasePath()
     {
-        const string basePath = @"C:\project\AdventOfCode\";
+        var basePath = @"C:\project\AdventOfCode\";
+        if (!Path.Exists(basePath))
+        {
+            basePath = @"C:\projects\AdventOfCode\";
+        }
+        
         var folder = GetType().Namespace!.Replace("._", "\\");
 
         return Path.Combine(basePath, folder);

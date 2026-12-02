@@ -1,3 +1,4 @@
 ﻿using AOC2026._01;
+using AOC2026._02;
 
-new Day01B().Start();
+new Day02B().Start();

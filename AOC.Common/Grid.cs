@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace AOC.Common;
@@ -47,6 +48,18 @@ public class Grid<T> : IEnumerable<GridData<T>> where T : notnull
     }
     
     public GridData<T> GetGridData(int y, int x) => _gridData[y, x];
+
+    public bool TryGetGridData(int y, int x, [NotNullWhen(true)] out GridData<T>? gridData)
+    {
+        if (IsValid(y, x))
+        {
+            gridData = _gridData[y, x];
+            return true;
+        }
+
+        gridData = null;
+        return false;
+    }
 
     public bool IsValid(int y, int x) =>
         y >= 0 && y < MaxY && x >= 0 && x < MaxX;

@@ -98,20 +98,30 @@ public abstract class Day
     }
 
     private long _elapsedSinceLastPrint;
-    protected void PrintElapsedTime(object comment, TimeSpan minElapsedTime)
+
+    protected void PrintElapsedTime(int number, TimeSpan minElapsedTime) => PrintElapsedTime(number.ToString(), minElapsedTime);
+    protected void PrintElapsedTime(long number, TimeSpan minElapsedTime) => PrintElapsedTime(number.ToString(), minElapsedTime);
+    protected void PrintElapsedTime(string comment, TimeSpan minElapsedTime)
     {
         if (_stopwatch.ElapsedTicks > _elapsedSinceLastPrint + minElapsedTime.Ticks)
         {
-            var color = Console.ForegroundColor;
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.Write(_stopwatch.Elapsed);
-            Console.ForegroundColor = color;
-            Console.WriteLine(" " + comment);
+            PrintElapsedTime(comment);
+            _elapsedSinceLastPrint = _stopwatch.ElapsedTicks;
+        }
+    }
+    
+    protected void PrintElapsedTime(Func<string> action, TimeSpan minElapsedTime)
+    {
+        if (_stopwatch.ElapsedTicks > _elapsedSinceLastPrint + minElapsedTime.Ticks)
+        {
+            PrintElapsedTime(action.Invoke());
             _elapsedSinceLastPrint = _stopwatch.ElapsedTicks;
         }
     }
 
-    protected void PrintElapsedTime(object? comment = null)
+    protected void PrintElapsedTime(int number) => PrintElapsedTime(number.ToString());
+    protected void PrintElapsedTime(long number) => PrintElapsedTime(number.ToString());
+    protected void PrintElapsedTime(string? comment = null)
     {
         var color = Console.ForegroundColor;
         Console.ForegroundColor = ConsoleColor.White;

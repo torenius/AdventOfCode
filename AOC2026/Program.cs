@@ -3,5 +3,6 @@ using AOC2026._02;
 using AOC2026._03;
 using AOC2026._05;
 using AOC2026._07;
+using AOC2026._08;
 
-new Day07A().Start();
+new Day08A().Start();

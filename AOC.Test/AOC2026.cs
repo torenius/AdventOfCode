@@ -3,6 +3,7 @@ using AOC2026._02;
 using AOC2026._03;
 using AOC2026._05;
 using AOC2026._07;
+using AOC2026._08;
 
 namespace AOCTest;
 
@@ -31,4 +32,8 @@ public class AOC2026
     
     [Fact]
     public void Day07A() => Assert.Equal("19621,15815", new Day07A().Test());
+    
+    [Fact]
+    public void Day08A() => Assert.Equal("kqrbhfpvqrpfkqrb", new Day08A().Test());
+    
 }

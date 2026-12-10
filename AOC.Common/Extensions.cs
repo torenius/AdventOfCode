@@ -108,6 +108,21 @@ public static class Extensions
         return result;
     }
 
+    public static char[,] ToCharArray(this List<string> lines)
+    {
+        var maxRowLength = Helper.Max([.. lines.Select(l => l.Length)]);
+        var matrix = new char[lines.Count, maxRowLength];
+        for (var y = 0; y < lines.Count; y++)
+        {
+            for (var x = 0; x < lines[y].Length; x++)
+            {
+                matrix[y, x] = lines[y][x];
+            }
+        }
+
+        return matrix;
+    }
+
     public static IEnumerable<(int Y, int X)> GetOrthogonalCoordinates(this Point p) => GetOrthogonalCoordinates(p.Y, p.X);
     
     public static IEnumerable<(int Y, int X)> GetOrthogonalCoordinates(int y, int x)

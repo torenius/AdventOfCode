@@ -57,7 +57,8 @@ public abstract class Day
     protected char[,] GetInputAsCharMatrix(string filename = "input.txt")
     {
         var input = GetInputAsStringArray(filename);
-        var matrix = new char[input.Length, input[0].Length];
+        var maxRowLength = Helper.Max([.. input.Select(i => i.Length)]);
+        var matrix = new char[input.Length, maxRowLength];
         for (var y = 0; y < input.Length; y++)
         {
             for (var x = 0; x < input[y].Length; x++)

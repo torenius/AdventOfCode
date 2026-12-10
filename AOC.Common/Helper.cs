@@ -55,6 +55,8 @@ public static class Helper
     {
         return Max(Max(a, b), c);
     }
+
+    public static int Max(List<int> numbers) => numbers.OrderByDescending(n => n).First();
     
     public static IEnumerable<T> BreadthFirst<T>(T start, Func<T, IEnumerable<T>> children) where T : IEquatable<T>
     {
